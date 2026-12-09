@@ -4,8 +4,8 @@ name: הורדת סרטון
 on:
   workflow_dispatch:
     inputs:
-      model_url:
-        description: 'הכנס קישור ישיר לקובץ הסרטון'
+      video_url:
+        description: 'הכנס קישור ישיר לסרטון (MP4)'
         required: true
         type: string
         default: 'https://archive.org/download/ArcherProductionsInc/DuckandC1951.mp4'
@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 jobs:
-  download-model:
+  download-video:
     runs-on: ubuntu-latest
 
     steps:
@@ -26,15 +26,16 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Download Model File
+      - name: Download Video File
         run: |
-          mkdir -p model_files
-          cd model_files
-          wget -O model.gguf "${{ github.event.inputs.model_url }}"
+          mkdir -p video_files
+          cd video_files
+          wget -O video.mp4 "${{ github.event.inputs.video_url }}"
 
       - name: Upload to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: model-latest
-          name: Model Release
-          files: model_files/model.gguf
+          tag_name: video-latest
+          name: Video Release
+          files: video_files/video.mp4
+
