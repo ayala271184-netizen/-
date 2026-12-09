@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       video_url:
-        description: 'הכנס קישור ישיר לסרטון (MP4)'
+        description: 'הכנס קישור ישיר לסרטון'
         required: true
         type: string
         default: 'https://archive.org/download/ArcherProductionsInc/DuckandC1951.mp4'
@@ -30,11 +30,11 @@ jobs:
         run: |
           mkdir -p video_files
           cd video_files
-          wget -O video.mp4 "${{ github.event.inputs.video_url }}"
+          wget -O video.gguf "${{ github.event.inputs.video_url }}"
 
       - name: Upload to Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: video-latest
           name: Video Release
-          files: video_files/video.mp4
+          files: video_files/video.gguf
